@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macunaíma FC · Acervo de Camisas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Pacifico&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        script: ['Pacifico', '"Playfair Display"', 'cursive'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        bg: '#0E0F12', surface: '#15171C', surface2: '#1C1F26', line: '#262A33',
+        ink: '#F2F1EC', muted: '#9A9EA8', accent: '#C8A96A'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { background:#0E0F12; color:#F2F1EC; }
+  body { font-family: Inter, system-ui, sans-serif; }
+  .font-serif { font-family: "Playfair Display", Georgia, serif; }
+  .font-script { font-family: "Pacifico", "Playfair Display", cursive; }
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(214,132,76,0.28) 0%, rgba(122,42,68,0.34) 36%, rgba(18,16,28,0.92) 72%),
+      linear-gradient(180deg, rgba(16,14,24,0.4) 0%, rgba(14,15,18,0.68) 68%, #0E0F12 100%),
+      #0E0F12;
+  }
+  .hero-grain {
+    background-image: radial-gradient(rgba(242,241,236,0.06) 1px, transparent 0);
+    background-size: 26px 26px;
+  }
+  .hero-title {
+    text-shadow: 0 10px 32px rgba(0,0,0,0.65), 0 0 60px rgba(200,169,106,0.2);
+  }
+  .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(200,169,106,.45); box-shadow: 0 18px 40px -20px rgba(0,0,0,.85); }
+  .card:hover .card-img { transform: scale(1.03); }
+  .card-img { transition: transform .35s ease; }
+  dialog::backdrop { background: rgba(6,7,9,.78); backdrop-filter: blur(6px); }
+  dialog[open] { animation: fadeUp .2s ease; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(10px) scale(.98); } to { opacity:1; transform: none; } }
+  ::-webkit-scrollbar { width:10px; height:10px; }
+  ::-webkit-scrollbar-thumb { background:#262A33; border-radius:999px; border:2px solid #0E0F12; }
+  ::-webkit-scrollbar-track { background:#0E0F12; }
+  input, select, textarea { color-scheme: dark; }
+</style>
+</head>
+<body class="bg-bg text-ink min-h-screen antialiased selection:bg-accent/30">
+
+<section id="hero" class="relative h-screen w-full flex flex-col items-center justify-center text-center px-6 overflow-hidden hero-bg">
+  <div class="absolute inset-0 hero-grain opacity-45 pointer-events-none"></div>
+  <div class="relative z-10 max-w-4xl flex flex-col items-center">
+    <span class="text-[11px] sm:text-xs uppercase tracking-[.38em] text-accent/90 mb-5 font-medium">Acervo Pessoal · João Victor</span>
+    <h1 class="font-script text-5xl sm:text-7xl md:text-8xl tracking-tight text-ink hero-title leading-tight px-2">
+      Macunaíma FC
+    </h1>
+    <p class="mt-5 text-xs sm:text-sm text-muted max-w-md leading-relaxed tracking-wide">
+      Clubes, seleções e memórias em tecido. Um arquivo com <span id="heroCount" class="text-ink font-medium">67</span> camisas catalogadas.
+    </p>
+    <nav class="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs tracking-[.28em] uppercase font-medium">
+      <a href="#catalogo" class="text-ink/90 hover:text-accent transition border-b border-transparent hover:border-accent pb-1">Coleção</a>
+      <span class="text-accent/70">•</span>
+      <button onclick="openDashboardFromHero()" class="text-ink/90 hover:text-accent transition border-b border-transparent hover:border-accent pb-1 uppercase tracking-[.28em]">Estatísticas</button>
+      <span class="text-accent/70">•</span>
+      <a href="#sobre" class="text-ink/90 hover:text-accent transition border-b border-transparent hover:border-accent pb-1">O Arquivo</a>
+    </nav>
+  </div>
+  <a href="#catalogo" class="absolute bottom-8 z-10 text-muted hover:text-accent transition animate-bounce" aria-label="Descer para a coleção">
+    <i data-lucide="chevron-down" class="w-6 h-6"></i>
+  </a>
+</section>
+
+<header id="catalogo" class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <a href="#hero" class="flex items-baseline gap-3 group">
+      <span class="text-xs tracking-[.22em] uppercase text-accent font-medium">Macunaíma FC</span>
+      <h2 class="font-serif italic text-xl sm:text-2xl font-semibold tracking-tight group-hover:text-accent transition">Catálogo</h2>
+      <span id="headerCount" class="hidden sm:inline text-xs text-muted border-l border-line pl-3"></span>
+    </a>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="btnDashboard" class="px-3 py-1.5 rounded-lg border border-line bg-surface hover:border-accent/50 text-xs font-medium flex items-center gap-1.5 transition">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-accent"></i> Estatísticas
+      </button>
+      <button id="btnPhotos" class="px-3 py-1.5 rounded-lg border border-line bg-surface hover:border-accent/50 text-xs font-medium flex items-center gap-1.5 transition">
+        <i data-lucide="image-plus" class="w-3.5 h-3.5 text-accent"></i> Fotos
+      </button>
+      <button id="btnExport" class="px-3 py-1.5 rounded-lg border border-line bg-surface hover:border-accent/50 text-xs font-medium flex items-center gap-1.5 transition">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar JSON
+      </button>
+      <label class="px-3 py-1.5 rounded-lg border border-line bg-surface hover:border-accent/50 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importar
+        <input id="inputImport" type="file" accept="application/json" class="hidden">
+      </label>
+      <button id="btnAdd" class="px-3 py-1.5 rounded-lg bg-accent text-bg hover:brightness-110 text-xs font-semibold flex items-center gap-1.5 transition">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Nova camisa
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="dashboardPanel" class="hidden border-b border-line bg-surface/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="dashStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+    <div id="dashBreakdowns" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+  <div class="mb-6 flex flex-col gap-3">
+    <div class="flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="searchInput" type="search" placeholder="Buscar por time, país, marca, modelo, ano..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-line focus:border-accent outline-none text-sm placeholder:text-muted/70">
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <select id="filterLiga" class="px-3 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm outline-none focus:border-accent"></select>
+        <select id="filterTipo" class="px-3 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm outline-none focus:border-accent"></select>
+        <select id="filterModelo" class="px-3 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm outline-none focus:border-accent"></select>
+        <select id="filterMarca" class="px-3 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm outline-none focus:border-accent"></select>
+        <select id="sortSelect" class="px-3 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm outline-none focus:border-accent">
+          <option value="nome">Ordem: Time (A–Z)</option>
+          <option value="anoDesc">Ano (mais recente)</option>
+          <option value="anoAsc">Ano (mais antiga)</option>
+          <option value="marca">Marca</option>
+          <option value="pais">País</option>
+        </select>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+      <div id="resultMeta"></div>
+      <button id="btnClearFilters" class="hidden text-accent hover:underline">Limpar filtros</button>
+    </div>
+  </div>
+
+  <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5"></div>
+  <div id="emptyState" class="hidden py-20 text-center">
+    <p class="font-serif text-xl text-ink mb-2">Nenhuma camisa encontrada</p>
+    <p class="text-sm text-muted">Tenta ajustar a busca ou limpar os filtros ativos.</p>
+  </div>
+</main>
+
+<footer id="sobre" class="border-t border-line bg-surface/40 py-14 px-6 mt-12">
+  <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-3">
+    <span class="text-[11px] uppercase tracking-[.3em] text-accent">O Arquivo</span>
+    <h3 class="font-serif italic text-2xl sm:text-3xl font-semibold">Macunaíma FC</h3>
+    <p class="text-xs sm:text-sm text-muted leading-relaxed max-w-xl">
+      Acervo pessoal de camisas de clubes e seleções de diferentes ligas e épocas. Pensado para ser leve e fácil de compartilhar no GitHub Pages, salvando edições e fotos localmente no navegador via LocalStorage com suporte a exportação JSON.
+    </p>
+    <a href="#hero" class="mt-4 text-[11px] uppercase tracking-[.25em] text-accent hover:underline">Voltar ao topo</a>
+  </div>
+</footer>
+
+<dialog id="detailModal" class="w-[min(94vw,860px)] rounded-2xl bg-surface border border-line text-ink p-0 overflow-hidden">
+  <div id="detailContent"></div>
+</dialog>
+
+<dialog id="editModal" class="w-[min(94vw,620px)] rounded-2xl bg-surface border border-line text-ink p-0 overflow-hidden">
+  <form id="editForm" class="p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between border-b border-line pb-3">
+      <h2 id="editTitle" class="font-serif text-xl font-semibold">Nova camisa</h2>
+      <button type="button" onclick="document.getElementById('editModal').close()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <input type="hidden" name="id">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Time / Seleção *</span><input required name="nome" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">País</span><input name="pais" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Liga / Categoria</span><input name="liga" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Tipo</span>
+        <select name="tipo" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent">
+          <option value="Clube">Clube</option>
+          <option value="Seleção">Seleção</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Modelo</span><input name="modelo" placeholder="Titular, Reserva, Terceira..." class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Ano / Temporada</span><input name="ano" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Marca</span><input name="marca" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Cor principal</span><input name="cor" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Hex da cor (fundo do card)</span><input name="hex" type="color" value="#1C1F26" class="h-10 w-full p-1 rounded-lg bg-surface2 border border-line"></label>
+      <label class="flex flex-col gap-1"><span class="text-xs text-muted">Estampa / Patrocínio</span><input name="patrocinio" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></label>
+      <label class="flex flex-col gap-1 sm:col-span-2"><span class="text-xs text-muted">Foto (upload local, opcional)</span><input id="editPhotoInput" type="file" accept="image/*" class="text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-accent/20 file:text-accent hover:file:bg-accent/30"></label>
+      <label class="flex flex-col gap-1 sm:col-span-2"><span class="text-xs text-muted">Observações</span><textarea name="obs" rows="3" class="px-3 py-2 rounded-lg bg-surface2 border border-line outline-none focus:border-accent"></textarea></label>
+    </div>
+    <div class="flex items-center justify-between pt-2 border-t border-line">
+      <button type="button" id="btnDeleteItem" class="hidden px-3 py-2 rounded-lg text-xs text-red-400 hover:bg-red-500/10">Excluir camisa</button>
+      <div class="flex gap-2 ml-auto">
+        <button type="button" onclick="document.getElementById('editModal').close()" class="px-4 py-2 rounded-lg border border-line text-xs hover:bg-surface2">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-accent text-bg text-xs font-semibold hover:brightness-110">Salvar</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="photosModal" class="w-[min(94vw,640px)] rounded-2xl bg-surface border border-line text-ink p-0 overflow-hidden">
+  <div class="p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between border-b border-line pb-3">
+      <h2 class="font-serif text-xl font-semibold">Gerenciar fotos locais</h2>
+      <button type="button" onclick="document.getElementById('photosModal').close()" class="text-muted hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <p class="text-xs text-muted leading-relaxed">Para manter o arquivo leve no GitHub Pages, as fotos ficam salvas apenas no navegador (LocalStorage) ou em um arquivo JSON exportado. Clique em qualquer camisa e use <b>Editar / Foto</b> para adicionar uma imagem.</p>
+    <div class="flex flex-wrap gap-2">
+      <button id="btnClearPhotos" class="px-3 py-2 rounded-lg border border-red-500/40 text-red-400 text-xs hover:bg-red-500/10">Remover todas as fotos locais</button>
+      <button id="btnResetData" class="px-3 py-2 rounded-lg border border-line text-xs text-muted hover:text-ink hover:bg-surface2">Restaurar lista original (67)</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const STORAGE_KEY = 'macunaima_fc_acervo_v1';
+const PHOTOS_KEY = 'macunaima_fc_fotos_v1';
+
+const RAW = [
+  {id:1,nome:"Alemanha",pais:"Alemanha",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"2024",marca:"Adidas",cor:"Branca",hex:"#e8e6e1",patrocinio:"",obs:""},
+  {id:2,nome:"América do México",pais:"México",liga:"Liga MX",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Amarela",hex:"#f2c94c",patrocinio:"",obs:""},
+  {id:3,nome:"Arsenal",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Vermelha e Branca",hex:"#c81d25",patrocinio:"Emirates",obs:""},
+  {id:4,nome:"Arsenal",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Adidas",cor:"Preta",hex:"#1c1c1e",patrocinio:"Emirates",obs:""},
+  {id:5,nome:"Atlético de Madrid",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Vermelha e Branca",hex:"#cb3524",patrocinio:"",obs:""},
+  {id:6,nome:"Barcelona",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Azul e Grená",hex:"#1a3a6b",patrocinio:"Spotify",obs:""},
+  {id:7,nome:"Barcelona",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Especial / Retrô",ano:"",marca:"Nike",cor:"Azul e Grená",hex:"#7a1f36",patrocinio:"",obs:""},
+  {id:8,nome:"Bayern de Munique",pais:"Alemanha",liga:"Bundesliga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Vermelha",hex:"#dc052d",patrocinio:"T-Mobile",obs:""},
+  {id:9,nome:"Bayern de Munique",pais:"Alemanha",liga:"Bundesliga",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Adidas",cor:"Branca",hex:"#d8d6d0",patrocinio:"",obs:""},
+  {id:10,nome:"Benfica",pais:"Portugal",liga:"Primeira Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Vermelha",hex:"#e21a22",patrocinio:"Emirates",obs:""},
+  {id:11,nome:"Boca Juniors",pais:"Argentina",liga:"Liga Profesional",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Azul e Amarela",hex:"#003366",patrocinio:"",obs:""},
+  {id:12,nome:"Borussia Dortmund",pais:"Alemanha",liga:"Bundesliga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Puma",cor:"Amarela",hex:"#fde100",patrocinio:"1&1",obs:""},
+  {id:13,nome:"Brasil",pais:"Brasil",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Amarela",hex:"#f6c90e",patrocinio:"",obs:""},
+  {id:14,nome:"Brasil",pais:"Brasil",liga:"Seleção",tipo:"Seleção",modelo:"Reserva",ano:"",marca:"Nike",cor:"Azul",hex:"#1d4ed8",patrocinio:"",obs:""},
+  {id:15,nome:"Celtic",pais:"Escócia",liga:"Scottish Premiership",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Verde e Branca",hex:"#0f7a3a",patrocinio:"",obs:""},
+  {id:16,nome:"Chelsea",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Azul",hex:"#034694",patrocinio:"",obs:""},
+  {id:17,nome:"Corinthians",pais:"Brasil",liga:"Brasileirão",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Branca",hex:"#ecebe6",patrocinio:"",obs:""},
+  {id:18,nome:"Corinthians",pais:"Brasil",liga:"Brasileirão",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Nike",cor:"Preta",hex:"#161618",patrocinio:"",obs:""},
+  {id:19,nome:"Corinthians",pais:"Brasil",liga:"Brasileirão",tipo:"Clube",modelo:"Terceira",ano:"",marca:"Nike",cor:"Preta e Dourada",hex:"#26231d",patrocinio:"",obs:""},
+  {id:20,nome:"Cruzeiro",pais:"Brasil",liga:"Brasileirão",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Azul",hex:"#0055a4",patrocinio:"",obs:""},
+  {id:21,nome:"Espanha",pais:"Espanha",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"2024",marca:"Adidas",cor:"Vermelha",hex:"#aa151b",patrocinio:"",obs:""},
+  {id:22,nome:"Fiorentina",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"Kappa",cor:"Roxa",hex:"#4e2a84",patrocinio:"",obs:""},
+  {id:23,nome:"França",pais:"França",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Azul",hex:"#1e3a8a",patrocinio:"",obs:""},
+  {id:24,nome:"Galatasaray",pais:"Turquia",liga:"Süper Lig",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike / Puma",cor:"Vermelha e Amarela",hex:"#a90432",patrocinio:"",obs:""},
+  {id:25,nome:"Holanda",pais:"Holanda",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Laranja",hex:"#f36c21",patrocinio:"",obs:""},
+  {id:26,nome:"Inglaterra",pais:"Inglaterra",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Branca",hex:"#e5e5e5",patrocinio:"",obs:""},
+  {id:27,nome:"Inter de Milão",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Azul e Preta",hex:"#010e80",patrocinio:"",obs:""},
+  {id:28,nome:"Itália",pais:"Itália",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Adidas",cor:"Azul",hex:"#0066cc",patrocinio:"",obs:""},
+  {id:29,nome:"Juventus",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Preta e Branca",hex:"#222222",patrocinio:"Jeep",obs:""},
+  {id:30,nome:"Juventus",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Adidas",cor:"Rosa / Branca",hex:"#d8a2b2",patrocinio:"",obs:""},
+  {id:31,nome:"Lazio",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"Mizuno",cor:"Azul Celeste",hex:"#87d8f7",patrocinio:"",obs:""},
+  {id:32,nome:"Liverpool",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Vermelha",hex:"#c8102e",patrocinio:"Standard Chartered",obs:""},
+  {id:33,nome:"Lyon",pais:"França",liga:"Ligue 1",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Branca",hex:"#e4e4e7",patrocinio:"Emirates",obs:""},
+  {id:34,nome:"Manchester City",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Puma",cor:"Azul Celeste",hex:"#6cabdd",patrocinio:"Etihad Airways",obs:""},
+  {id:35,nome:"Manchester City",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Puma",cor:"Preta / Azul",hex:"#1e293b",patrocinio:"Etihad Airways",obs:""},
+  {id:36,nome:"Manchester United",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Vermelha",hex:"#da291c",patrocinio:"",obs:""},
+  {id:37,nome:"México",pais:"México",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Adidas",cor:"Verde",hex:"#006847",patrocinio:"",obs:""},
+  {id:38,nome:"Milan",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"Puma",cor:"Vermelha e Preta",hex:"#fb090b",patrocinio:"Emirates",obs:""},
+  {id:39,nome:"Napoli",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"EA7",cor:"Azul Celeste",hex:"#12a0d7",patrocinio:"",obs:""},
+  {id:40,nome:"Newcastle",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Castore / Adidas",cor:"Preta e Branca",hex:"#262626",patrocinio:"",obs:""},
+  {id:41,nome:"Olympique de Marseille",pais:"França",liga:"Ligue 1",tipo:"Clube",modelo:"Titular",ano:"",marca:"Puma",cor:"Branca e Azul",hex:"#dbeafe",patrocinio:"",obs:""},
+  {id:42,nome:"Porto",pais:"Portugal",liga:"Primeira Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"New Balance",cor:"Azul e Branca",hex:"#003893",patrocinio:"",obs:""},
+  {id:43,nome:"Portugal",pais:"Portugal",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Vermelha e Verde",hex:"#a6192e",patrocinio:"",obs:""},
+  {id:44,nome:"PSG",pais:"França",liga:"Ligue 1",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike / Jordan",cor:"Azul Marinho",hex:"#004170",patrocinio:"Qatar Airways",obs:""},
+  {id:45,nome:"PSG",pais:"França",liga:"Ligue 1",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Nike / Jordan",cor:"Branca",hex:"#e7e5e4",patrocinio:"Qatar Airways",obs:""},
+  {id:46,nome:"Racing Club",pais:"Argentina",liga:"Liga Profesional",tipo:"Clube",modelo:"Titular",ano:"",marca:"Kappa",cor:"Azul Celeste e Branca",hex:"#5fa8d3",patrocinio:"",obs:""},
+  {id:47,nome:"Real Betis",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Hummel",cor:"Verde e Branca",hex:"#0bb363",patrocinio:"",obs:""},
+  {id:48,nome:"Real Madrid",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Branca",hex:"#f0eee9",patrocinio:"Emirates",obs:""},
+  {id:49,nome:"Real Madrid",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Reserva",ano:"",marca:"Adidas",cor:"Azul Marinho / Laranja",hex:"#1e2a4a",patrocinio:"Emirates",obs:""},
+  {id:50,nome:"Real Sociedad",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Macron",cor:"Azul e Branca",hex:"#0067b1",patrocinio:"",obs:""},
+  {id:51,nome:"River Plate",pais:"Argentina",liga:"Liga Profesional",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Branca e Vermelha",hex:"#edeae4",patrocinio:"",obs:""},
+  {id:52,nome:"Roma",pais:"Itália",liga:"Serie A",tipo:"Clube",modelo:"Titular",ano:"",marca:"Adidas",cor:"Grená e Amarela",hex:"#8e1f2f",patrocinio:"",obs:""},
+  {id:53,nome:"Sevilla",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Castore",cor:"Branca e Vermelha",hex:"#ececec",patrocinio:"",obs:""},
+  {id:54,nome:"Sporting",pais:"Portugal",liga:"Primeira Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Verde e Branca",hex:"#008057",patrocinio:"",obs:""},
+  {id:55,nome:"Tottenham Hotspur",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Nike",cor:"Branca",hex:"#ececef",patrocinio:"AIA",obs:""},
+  {id:56,nome:"Valencia",pais:"Espanha",liga:"La Liga",tipo:"Clube",modelo:"Titular",ano:"",marca:"Puma",cor:"Branca",hex:"#ebe9e4",patrocinio:"",obs:""},
+  {id:57,nome:"Veracruz",pais:"México",liga:"Liga MX",tipo:"Clube",modelo:"Titular",ano:"",marca:"",cor:"Vermelha e Azul",hex:"#b91c1c",patrocinio:"",obs:""},
+  {id:58,nome:"West Ham",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Umbro",cor:"Grená e Azul",hex:"#7a263a",patrocinio:"",obs:""},
+  {id:59,nome:"Wolverhampton",pais:"Inglaterra",liga:"Premier League",tipo:"Clube",modelo:"Titular",ano:"",marca:"Castore / Sudu",cor:"Amarela / Dourada",hex:"#fdb913",patrocinio:"",obs:""},
+  {id:60,nome:"Argentina",pais:"Argentina",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Adidas",cor:"Azul Celeste e Branca",hex:"#75aadb",patrocinio:"",obs:""},
+  {id:61,nome:"Colômbia",pais:"Colômbia",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Adidas",cor:"Amarela",hex:"#fcd116",patrocinio:"",obs:""},
+  {id:62,nome:"Croácia",pais:"Croácia",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Vermelha e Branca",hex:"#ff0000",patrocinio:"",obs:""},
+  {id:63,nome:"Japão",pais:"Japão",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Adidas",cor:"Azul",hex:"#000555",patrocinio:"",obs:""},
+  {id:64,nome:"Marrocos",pais:"Marrocos",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Puma",cor:"Vermelha",hex:"#c1272d",patrocinio:"",obs:""},
+  {id:65,nome:"Nigéria",pais:"Nigéria",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Verde",hex:"#008751",patrocinio:"",obs:""},
+  {id:66,nome:"Senegal",pais:"Senegal",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Puma",cor:"Branca / Verde",hex:"#00853f",patrocinio:"",obs:""},
+  {id:67,nome:"Uruguai",pais:"Uruguai",liga:"Seleção",tipo:"Seleção",modelo:"Titular",ano:"",marca:"Nike",cor:"Azul Celeste",hex:"#5bb2e6",patrocinio:"",obs:""}
+];
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch(e){}
+  return RAW.map(x => ({...x}));
+}
+function loadPhotos() {
+  try { return JSON.parse(localStorage.getItem(PHOTOS_KEY) || '{}'); } catch(e){ return {}; }
+}
+let items = loadData();
+let photos = loadPhotos();
+
+function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+function savePhotos() {
+  try { localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos)); }
+  catch(e){ alert('Espaço do navegador cheio para salvar mais fotos.'); }
+}
+
+function initials(name) {
+  return name.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+}
+function isLightHex(hex) {
+  const c = (hex || '#1c1f26').replace('#','');
+  if (c.length !== 6) return false;
+  const r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+  return (r*299 + g*587 + b*114)/1000 > 165;
+}
+
+window.openDashboardFromHero = function() {
+  const p = document.getElementById('dashboardPanel');
+  p.classList.remove('hidden');
+  document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
+};
+
+function populateSelect(id, label, values) {
+  const el = document.getElementById(id);
+  const current = el.value;
+  el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+  if (values.includes(current)) el.value = current;
+}
+function refreshFilters() {
+  const uniq = k => [...new Set(items.map(i => i[k]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+  populateSelect('filterLiga', 'Todas as ligas', uniq('liga'));
+  populateSelect('filterTipo', 'Todos os tipos', uniq('tipo'));
+  populateSelect('filterModelo', 'Todos os modelos', uniq('modelo'));
+  populateSelect('filterMarca', 'Todas as marcas', uniq('marca'));
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const liga = document.getElementById('filterLiga').value;
+  const tipo = document.getElementById('filterTipo').value;
+  const modelo = document.getElementById('filterModelo').value;
+  const marca = document.getElementById('filterMarca').value;
+  const sort = document.getElementById('sortSelect').value;
+
+  let res = items.filter(i => {
+    if (liga && i.liga !== liga) return false;
+    if (tipo && i.tipo !== tipo) return false;
+    if (modelo && i.modelo !== modelo) return false;
+    if (marca && i.marca !== marca) return false;
+    if (q) {
+      const hay = `${i.nome} ${i.pais} ${i.liga} ${i.tipo} ${i.modelo} ${i.ano} ${i.marca} ${i.cor} ${i.patrocinio} ${i.obs}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  res.sort((a,b) => {
+    if (sort === 'anoDesc') return (parseInt(b.ano)||0) - (parseInt(a.ano)||0) || a.nome.localeCompare(b.nome);
+    if (sort === 'anoAsc') return (parseInt(a.ano)||9999) - (parseInt(b.ano)||9999) || a.nome.localeCompare(b.nome);
+    if (sort === 'marca') return (a.marca||'zzz').localeCompare(b.marca||'zzz') || a.nome.localeCompare(b.nome);
+    if (sort === 'pais') return (a.pais||'zzz').localeCompare(b.pais||'zzz') || a.nome.localeCompare(b.nome);
+    return a.nome.localeCompare(b.nome);
+  });
+  return res;
+}
+
+function renderCardArt(i) {
+  const src = photos[String(i.id)];
+  if (src) {
+    return `<img src="${src}" alt="${i.nome}" class="card-img w-full h-full object-cover">`;
+  }
+  const light = isLightHex(i.hex);
+  const fg = light ? 'rgba(14,15,18,.82)' : 'rgba(242,241,236,.92)';
+  const sub = light ? 'rgba(14,15,18,.52)' : 'rgba(242,241,236,.6)';
+  return `
+    <div class="card-img w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden" style="background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.16), transparent 60%), ${i.hex || '#1C1F26'}">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center border font-serif text-xl font-bold tracking-wider mb-2" style="color:${fg}; border-color:${sub}; background:${light ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.22)'}">
+        ${initials(i.nome)}
+      </div>
+      <span class="text-[10px] uppercase tracking-[.2em] font-medium" style="color:${sub}">${i.pais || i.tipo || ''}</span>
+    </div>
+  `;
+}
+
+function render() {
+  const list = getFiltered();
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('emptyState');
+  document.getElementById('headerCount').textContent = `${items.length} camisas`;
+  document.getElementById('heroCount').textContent = `${items.length}`;
+  document.getElementById('resultMeta').textContent = `Mostrando ${list.length} de ${items.length} camisas`;
+
+  const hasFilters = ['searchInput','filterLiga','filterTipo','filterModelo','filterMarca'].some(id => document.getElementById(id).value);
+  document.getElementById('btnClearFilters').classList.toggle('hidden', !hasFilters);
+
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map(i => `
+    <article onclick="openDetail(${i.id})" class="card cursor-pointer rounded-2xl bg-surface border border-line overflow-hidden flex flex-col">
+      <div class="aspect-[4/5] w-full overflow-hidden bg-surface2 border-b border-line relative">
+        ${renderCardArt(i)}
+        ${i.ano ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2 py-0.5 rounded-full bg-bg/80 backdrop-blur border border-line text-ink">${i.ano}</span>` : ''}
+      </div>
+      <div class="p-3.5 flex flex-col gap-1 flex-1">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug line-clamp-1">${i.nome}</h3>
+        </div>
+        <p class="text-xs text-muted line-clamp-1">${[i.modelo, i.marca].filter(Boolean).join(' · ') || i.liga}</p>
+        <div class="mt-auto pt-2 flex items-center justify-between text-[11px] text-muted/80">
+          <span class="truncate">${i.liga || i.pais}</span>
+          <span class="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0" style="background:${i.hex || '#1C1F26'}" title="${i.cor || ''}"></span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const clubes = items.filter(i => i.tipo === 'Clube').length;
+  const selecoes = items.filter(i => i.tipo === 'Seleção').length;
+  const paises = new Set(items.map(i => i.pais).filter(Boolean)).size;
+
+  document.getElementById('dashStats').innerHTML = [
+    ['Total', items.length], ['Clubes', clubes], ['Seleções', selecoes], ['Países', paises]
+  ].map(([k,v]) => `
+    <div class="rounded-xl bg-bg border border-line p-4">
+      <div class="text-xs uppercase tracking-wider text-muted">${k}</div>
+      <div class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">${v}</div>
+    </div>
+  `).join('');
+
+  const top = k => {
+    const map = {};
+    items.forEach(i => { const val = i[k] || 'Não informado'; map[val] = (map[val]||0)+1; });
+    return Object.entries(map).sort((a,b) => b[1]-a[1]).slice(0,5);
+  };
+  const block = (title, rows) => `
+    <div class="rounded-xl bg-bg border border-line p-4">
+      <div class="text-xs uppercase tracking-wider text-accent mb-3">${title}</div>
+      <div class="flex flex-col gap-2">
+        ${rows.map(([n,c]) => `
+          <div class="flex items-center justify-between text-xs">
+            <span class="truncate text-ink/90 pr-2">${n}</span>
+            <span class="text-muted font-medium">${c}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('dashBreakdowns').innerHTML =
+    block('Top ligas', top('liga')) + block('Top marcas', top('marca')) + block('Top países', top('pais'));
+}
+
+window.openDetail = function(id) {
+  const i = items.find(x => x.id === id);
+  if (!i) return;
+  const m = document.getElementById('detailModal');
+  document.getElementById('detailContent').innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-[4/5] md:aspect-auto md:min-h-[420px] bg-surface2 relative overflow-hidden border-b md:border-b-0 md:border-r border-line">
+        ${renderCardArt(i)}
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-[.2em] text-accent">${i.tipo} · ${i.pais || 'Internacional'}</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-1">${i.nome}</h2>
+          </div>
+          <button onclick="document.getElementById('detailModal').close()" class="text-muted hover:text-ink p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm border-y border-line py-4">
+          ${[['Liga', i.liga],['Modelo', i.modelo],['Ano', i.ano || '—'],['Marca', i.marca || '—'],['Cor', i.cor || '—'],['Patrocínio', i.patrocinio || '—']].map(([k,v]) => `
+            <div><dt class="text-[11px] uppercase tracking-wider text-muted">${k}</dt><dd class="mt-0.5 font-medium">${v}</dd></div>
+          `).join('')}
+        </dl>
+        ${i.obs ? `<p class="text-sm text-muted leading-relaxed">${i.obs}</p>` : ''}
+        <div class="mt-auto flex items-center gap-2 pt-2">
+          <button onclick="openEdit(${i.id})" class="px-4 py-2 rounded-lg bg-accent text-bg text-xs font-semibold hover:brightness-110 flex items-center gap-1.5">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar / Foto
+          </button>
+          <button onclick="document.getElementById('detailModal').close()" class="px-4 py-2 rounded-lg border border-line text-xs hover:bg-surface2">Fechar</button>
+        </div>
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+  m.showModal();
+};
+
+window.openEdit = function(id) {
+  document.getElementById('detailModal').close();
+  const form = document.getElementById('editForm');
+  const btnDel = document.getElementById('btnDeleteItem');
+  form.reset();
+  document.getElementById('editPhotoInput').value = '';
+  if (id) {
+    const i = items.find(x => x.id === id);
+    document.getElementById('editTitle').textContent = 'Editar camisa';
+    ['id','nome','pais','liga','tipo','modelo','ano','marca','cor','hex','patrocinio','obs'].forEach(k => {
+      if (form.elements[k]) form.elements[k].value = i[k] ?? '';
+    });
+    btnDel.classList.remove('hidden');
+    btnDel.onclick = () => {
+      if (confirm(`Excluir "${i.nome}" do acervo?`)) {
+        items = items.filter(x => x.id !== id);
+        delete photos[String(id)];
+        saveData(); savePhotos();
+        refreshFilters(); render();
+        document.getElementById('editModal').close();
+      }
+    };
+  } else {
+    document.getElementById('editTitle').textContent = 'Nova camisa';
+    form.elements.id.value = '';
+    form.elements.hex.value = '#1C1F26';
+    btnDel.classList.add('hidden');
+  }
+  document.getElementById('editModal').showModal();
+};
+
+document.getElementById('editForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const rawId = f.elements.id.value;
+  const id = rawId ? Number(rawId) : (Math.max(0, ...items.map(x => x.id)) + 1);
+  const obj = {
+    id,
+    nome: f.elements.nome.value.trim(),
+    pais: f.elements.pais.value.trim(),
+    liga: f.elements.liga.value.trim(),
+    tipo: f.elements.tipo.value,
+    modelo: f.elements.modelo.value.trim(),
+    ano: f.elements.ano.value.trim(),
+    marca: f.elements.marca.value.trim(),
+    cor: f.elements.cor.value.trim(),
+    hex: f.elements.hex.value,
+    patrocinio: f.elements.patrocinio.value.trim(),
+    obs: f.elements.obs.value.trim()
+  };
+  const idx = items.findIndex(x => x.id === id);
+  if (idx >= 0) items[idx] = obj; else items.unshift(obj);
+
+  const file = document.getElementById('editPhotoInput').files[0];
+  const finish = () => {
+    saveData(); refreshFilters(); render();
+    document.getElementById('editModal').close();
+  };
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => { photos[String(id)] = reader.result; savePhotos(); finish(); };
+    reader.readAsDataURL(file);
+  } else {
+    finish();
+  }
+});
+
+['searchInput','filterLiga','filterTipo','filterModelo','filterMarca','sortSelect'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+  document.getElementById(id).addEventListener('change', render);
+});
+document.getElementById('btnClearFilters').onclick = () => {
+  ['searchInput','filterLiga','filterTipo','filterModelo','filterMarca'].forEach(id => document.getElementById(id).value = '');
+  render();
+};
+document.getElementById('btnDashboard').onclick = () => {
+  document.getElementById('dashboardPanel').classList.toggle('hidden');
+};
+document.getElementById('btnAdd').onclick = () => openEdit(null);
+document.getElementById('btnPhotos').onclick = () => document.getElementById('photosModal').showModal();
+document.getElementById('btnClearPhotos').onclick = () => {
+  if (confirm('Remover todas as fotos salvas neste navegador?')) {
+    photos = {}; savePhotos(); render();
+  }
+};
+document.getElementById('btnResetData').onclick = () => {
+  if (confirm('Restaurar a lista original de 67 camisas?')) {
+    items = RAW.map(x => ({...x})); saveData(); refreshFilters(); render();
+    document.getElementById('photosModal').close();
+  }
+};
+document.getElementById('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify({items, photos}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'macunaima-fc-acervo.json';
+  a.click();
+};
+document.getElementById('inputImport').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (Array.isArray(data)) items = data;
+      else if (data.items) { items = data.items; if (data.photos) photos = data.photos; }
+      saveData(); savePhotos(); refreshFilters(); render();
+      alert('Acervo importado com sucesso!');
+    } catch(err){ alert('Arquivo JSON inválido.'); }
+  };
+  r.readAsText(file);
+  e.target.value = '';
+});
+
+refreshFilters();
+render();
+lucide.createIcons();
+</script>
+</body>
+</html>
